@@ -58,7 +58,9 @@ The commits on `mine` beyond `refs/fork/base`, and why each exists:
 
 - Fork tooling: `FORK.md`, `fork/`, and one line in `AGENTS.md` pointing here.
 - Claude usage limits: read Session/Weekly windows from `unifiedWindows` on newer Claude CLIs (michaeltangelo/t3code#1).
+- Sidebar usage bar: always-on agent usage bar in the sidebar footer (refreshes every 5 min, compact/detailed popover).
 
 ## Dropped patches
 
-None yet.
+- Antigravity usage fallback to `agy -p /usage` (was part of the sidebar usage bar): dropped at
+  v0.1.11, where upstream reads the 1.5.x CLI's stored sign-in directly (`5283f33ca9`).
