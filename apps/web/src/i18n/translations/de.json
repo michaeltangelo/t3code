@@ -12975,5 +12975,14 @@
   "201490988858b511": "zurückgezogen von {by}",
   "99451a5d2d40440f": "Zurückgezogen von {by}.",
   "3ee30a50b70fffab": "Zurückgezogen von {by}: {reason}",
-  "92e129bf413a1220": "zurückgezogen"
+  "92e129bf413a1220": "zurückgezogen",
+  "7f4589dde6dd4e54": "1-Stunden-Cache",
+  "77ee2660632ddcc9": "5-Minuten-Cache",
+  "dd37d85aa8695f86": "Prompt-Cache kalt",
+  "16e2bbb87cae6d75": "Prompt-Cache warm bis {time}",
+  "173ee522a3c92637": "Kalt",
+  "6cb61d30ad61ef70": "Claudes Prompt-Cache ist um {time} kalt geworden",
+  "2303f31fa9cb3501": "Claudes Prompt-Cache bleibt bis {time} warm",
+  "130353144879c702": "{ttl}. Die nächste Nachricht liest die ganze Unterhaltung erneut.",
+  "cc851b20f4fab12a": "{ttl}. Eine Nachricht, die vorher gesendet wird, nutzt die zwischengespeicherte Unterhaltung."
 }

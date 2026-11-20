@@ -12975,5 +12975,14 @@
   "201490988858b511": "retirée par {by}",
   "99451a5d2d40440f": "Retirée par {by}.",
   "3ee30a50b70fffab": "Retirée par {by} : {reason}",
-  "92e129bf413a1220": "retirée"
+  "92e129bf413a1220": "retirée",
+  "7f4589dde6dd4e54": "Cache d'1 heure",
+  "77ee2660632ddcc9": "Cache de 5 minutes",
+  "dd37d85aa8695f86": "Cache du prompt froid",
+  "16e2bbb87cae6d75": "Cache du prompt chaud jusqu'à {time}",
+  "173ee522a3c92637": "Froid",
+  "6cb61d30ad61ef70": "Le cache du prompt de Claude a refroidi à {time}",
+  "2303f31fa9cb3501": "Le cache du prompt de Claude reste chaud jusqu'à {time}",
+  "130353144879c702": "{ttl}. Le prochain message relit toute la conversation.",
+  "cc851b20f4fab12a": "{ttl}. Un message envoyé avant réutilise la conversation en cache."
 }

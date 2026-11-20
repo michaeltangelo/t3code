@@ -12982,5 +12982,14 @@
   "201490988858b511": "återkallad av {by}",
   "99451a5d2d40440f": "Återkallad av {by}.",
   "3ee30a50b70fffab": "Återkallad av {by}: {reason}",
-  "92e129bf413a1220": "återkallad"
+  "92e129bf413a1220": "återkallad",
+  "7f4589dde6dd4e54": "Cache på 1 timme",
+  "77ee2660632ddcc9": "Cache på 5 minuter",
+  "dd37d85aa8695f86": "Promptcachen är kall",
+  "16e2bbb87cae6d75": "Promptcachen är varm till {time}",
+  "173ee522a3c92637": "Kall",
+  "6cb61d30ad61ef70": "Claudes promptcache blev kall {time}",
+  "2303f31fa9cb3501": "Claudes promptcache är varm till {time}",
+  "130353144879c702": "{ttl}. Nästa meddelande läser hela konversationen igen.",
+  "cc851b20f4fab12a": "{ttl}. Ett meddelande som skickas innan dess återanvänder den cachade konversationen."
 }

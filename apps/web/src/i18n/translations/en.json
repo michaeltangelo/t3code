@@ -12984,5 +12984,14 @@
   "201490988858b511": "withdrawn by {by}",
   "99451a5d2d40440f": "Withdrawn by {by}.",
   "3ee30a50b70fffab": "Withdrawn by {by}: {reason}",
-  "92e129bf413a1220": "withdrawn"
+  "92e129bf413a1220": "withdrawn",
+  "7f4589dde6dd4e54": "1 hour cache",
+  "77ee2660632ddcc9": "5 minute cache",
+  "dd37d85aa8695f86": "Prompt cache cold",
+  "16e2bbb87cae6d75": "Prompt cache warm until {time}",
+  "173ee522a3c92637": "Cold",
+  "6cb61d30ad61ef70": "Claude's prompt cache went cold at {time}",
+  "2303f31fa9cb3501": "Claude's prompt cache stays warm until {time}",
+  "130353144879c702": "{ttl}. The next message reads the whole conversation again.",
+  "cc851b20f4fab12a": "{ttl}. A message sent before then reuses the cached conversation."
 }
