@@ -10,7 +10,8 @@ $LogDir = Join-Path $Root 'logs'
 $SyncTree = Join-Path $Root 'sync'
 $StatePath = Join-Path $Root 'state.json'
 $DbPath = Join-Path $env:USERPROFILE '.t3\userdata\statev2.sqlite'
-$TagPattern = 'v*-preview.*'
+# Stable releases only (v0.1.11). Upstream's nightly and mobile build tags never match.
+$StableTag = '^v\d+\.\d+\.\d+$'
 $Slots = @('a', 'b')
 
 function Write-Log([string]$Message) {
@@ -170,11 +171,11 @@ function Update-Mine([string]$New, [string]$Old, [string]$NewBase, [string]$OldB
   }
 }
 
-# Newest preview tag that is newer than mine's base and safe for the live database, or $null.
+# Newest stable tag that is newer than mine's base and safe for the live database, or $null.
 function Get-SyncTarget {
   $base = Invoke-Git $Repo rev-parse refs/fork/base
-  $tag = Invoke-Git $Repo tag -l $TagPattern |
-    Sort-Object { [long]($_ -split '\.')[-2] }, { [long]($_ -split '\.')[-1] } -Descending |
+  $tag = @(Invoke-Git $Repo tag -l 'v*') | Where-Object { $_ -match $StableTag } |
+    Sort-Object { [version]$_.Substring(1) } -Descending |
     Select-Object -First 1
   if (-not $tag) { return $null }
   if (Test-Git $Repo merge-base --is-ancestor $tag $base) { return $null }
