@@ -18,7 +18,7 @@ ship work yourself.
 | State and logs                               | `~/code/t3code-slots/state.json`, `logs/`                  |
 
 The taskbar shortcut runs `bin/launch.ps1`. It opens the last good slot, then runs `sync.ps1` in
-the background. The sync moves `mine` onto the newest upstream preview tag (`v*-preview.*`) and
+the background. The sync moves `mine` onto the newest upstream stable release tag (`vX.Y.Z`, never nightlies) and
 builds into whichever slot the app isn't running from. When the rebase conflicts or the build
 fails, it starts a thread in this project to fix it. Each tag is attempted once.
 
@@ -57,6 +57,7 @@ intent. If one can't survive the new upstream, drop it and note why under "Dropp
 The commits on `mine` beyond `refs/fork/base`, and why each exists:
 
 - Fork tooling: `FORK.md`, `fork/`, and one line in `AGENTS.md` pointing here.
+- Prompt cache countdown: clock beside the send button on idle Claude threads, counting down to when the prompt cache goes cold.
 - Claude usage limits: read Session/Weekly windows from `unifiedWindows` on newer Claude CLIs (michaeltangelo/t3code#1).
 - Sidebar usage bar: always-on agent usage bar in the sidebar footer (refreshes every 5 min, compact/detailed popover).
 

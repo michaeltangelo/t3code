@@ -1,4 +1,4 @@
-# Runs in the background after every launch: moves mine onto the newest safe upstream preview tag
+# Runs in the background after every launch: moves mine onto the newest safe upstream stable release tag
 # and makes sure a slot holds the tip of mine. Never touches the slot the app is running from.
 . "$PSScriptRoot\lib.ps1"
 (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
@@ -39,7 +39,7 @@ try {
       Start-ForkAgent "Fork sync: $tag" "fork-sync/$tag" @"
 Automated T3 Code fork sync. Nobody is watching this thread, so do not ask questions; decide.
 
-``mine`` ($mine) is built on upstream $base. Move it onto upstream preview tag $tag ($tagCommit):
+``mine`` ($mine) is built on upstream $base. Move it onto upstream stable tag $tag ($tagCommit):
 
     git rebase --onto $tagCommit $base
 
