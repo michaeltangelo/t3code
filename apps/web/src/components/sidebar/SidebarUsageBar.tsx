@@ -8,7 +8,6 @@ import {
   collectLimitAccounts,
   collectLimitPools,
   cursorUsageWindowDetails,
-  displayLimitWindows,
   type LimitAccount,
   type LimitPool,
   type LimitPoolWindow,
@@ -62,6 +61,7 @@ import {
   saveSidebarUsagePreferences,
   selectDetailedSummaryWindows,
   selectHeadlineWindow,
+  selectSidebarLimitWindows,
   shortWindowTag,
   type SidebarUsageMode,
   type SidebarUsagePreferences,
@@ -302,7 +302,7 @@ function PopoverPoolSection({
 }) {
   const baseColor = barColor(pool.driver);
   const driverLabel = providerClients.get(pool.driver)?.label ?? String(pool.driver);
-  const windows = displayLimitWindows(pool);
+  const windows = selectSidebarLimitWindows(pool);
   const checkedAt = latestPoolCheckedAt(pool);
   const updatedLabel = checkedAt ? formatUpdatedAgo(checkedAt, now) : "";
   const singleAccount = pool.accounts.length === 1 ? pool.accounts[0] : undefined;
@@ -550,7 +550,7 @@ export const SidebarUsageBar = memo(function SidebarUsageBar() {
         {preferences.mode === "compact" ? (
           <div className="flex w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
             {pools.map((pool) => {
-              const windows = displayLimitWindows(pool);
+              const windows = selectSidebarLimitWindows(pool);
               const headline = selectHeadlineWindow(windows);
               if (!headline) return null;
               const driverLabel = providerClients.get(pool.driver)?.label ?? String(pool.driver);

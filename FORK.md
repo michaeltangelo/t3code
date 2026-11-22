@@ -59,7 +59,7 @@ The commits on `mine` beyond `refs/fork/base`, and why each exists:
 - Fork tooling: `FORK.md`, `fork/`, and one line in `AGENTS.md` pointing here.
 - Prompt cache countdown: clock beside the send button on idle Claude threads, counting down to when the prompt cache goes cold.
 - Claude usage limits: read Session/Weekly windows from `unifiedWindows` on newer Claude CLIs (michaeltangelo/t3code#1).
-- Sidebar usage bar: always-on agent usage bar in the sidebar footer (refreshes every 5 min, compact/detailed popover).
+- Sidebar usage bar: always-on agent usage bar in the sidebar footer (refreshes every 5 min, compact/detailed popover; Antigravity shows Gemini 5-hour/weekly plus weekly Neon if reported).
 
 ## Dropped patches
 

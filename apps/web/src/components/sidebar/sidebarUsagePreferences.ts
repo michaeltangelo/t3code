@@ -85,10 +85,11 @@ export function shortWindowTag(
   pool: LimitPool,
 ): string {
   if (driver === "antigravity") {
+    if (window.id.startsWith("gemini-neon-")) return "Neon";
     if (window.id.startsWith("gemini-argon-")) return "Argon";
     if (window.id.startsWith("gemini-carbon-")) return "Carbon";
     if (window.id.startsWith("gemini-")) {
-      return window.kind === "session" ? "Gem 5h" : "Gem wk";
+      return window.kind === "session" ? "5h" : "wk";
     }
     if (window.id.startsWith("3p-")) {
       return window.kind === "session" ? "3P 5h" : "3P wk";
@@ -114,51 +115,36 @@ export interface SummaryWindowItem {
   readonly window: LimitPoolWindow;
 }
 
+function isSidebarAntigravityWindow(window: LimitPoolWindow): boolean {
+  return (
+    window.id === "gemini-5h" ||
+    window.id === "gemini-weekly" ||
+    window.id === "gemini-quota" ||
+    (window.id.startsWith("gemini-neon-") && window.kind === "weekly")
+  );
+}
+
+/**
+ * Filters and orders a pool's windows for the sidebar footer and popover.
+ * Antigravity is kept to Gemini's 5-hour session and weekly windows, plus a
+ * weekly Neon window if one is reported.
+ */
+export function selectSidebarLimitWindows(pool: LimitPool): readonly LimitPoolWindow[] {
+  const windows = displayLimitWindows(pool);
+  if (pool.driver !== "antigravity") return windows;
+  const simplified = windows.filter(isSidebarAntigravityWindow);
+  return simplified.length > 0 ? simplified : windows;
+}
+
 /**
  * Selects inline summary windows for the sidebar footer in Detailed mode.
- * For Antigravity, collapses each model family (Gemini, Claude & GPT, Argon, Carbon)
- * to its most constrained window so all pools are visible at a glance.
  */
 export function selectDetailedSummaryWindows(pool: LimitPool): readonly SummaryWindowItem[] {
-  const windows = displayLimitWindows(pool);
-  if (pool.driver === "antigravity") {
-    const families = new Map<string, { label: string; windows: LimitPoolWindow[] }>();
-    for (const window of windows) {
-      const familyKey = window.id.startsWith("gemini-argon-")
-        ? "argon"
-        : window.id.startsWith("gemini-carbon-")
-          ? "carbon"
-          : window.id.startsWith("gemini-")
-            ? "gemini"
-            : window.id.startsWith("3p-")
-              ? "3p"
-              : window.id;
-      const familyLabel =
-        familyKey === "argon"
-          ? "Argon"
-          : familyKey === "carbon"
-            ? "Carbon"
-            : familyKey === "gemini"
-              ? "Gem"
-              : familyKey === "3p"
-                ? "Claude/GPT"
-                : (window.label.split("·")[0]?.trim() ?? window.label);
-      const existing = families.get(familyKey);
-      if (existing) {
-        existing.windows.push(window);
-      } else {
-        families.set(familyKey, { label: familyLabel, windows: [window] });
-      }
-    }
-    return [...families.entries()].flatMap(([key, group]) => {
-      const tightest = selectHeadlineWindow(group.windows);
-      return tightest ? [{ key, tag: group.label, window: tightest }] : [];
-    });
-  }
-
-  return windows.slice(0, 3).map((window) => ({
-    key: `${window.kind}:${window.id}`,
-    tag: shortWindowTag(pool.driver, window, pool),
-    window,
-  }));
+  return selectSidebarLimitWindows(pool)
+    .slice(0, 3)
+    .map((window) => ({
+      key: `${window.kind}:${window.id}`,
+      tag: shortWindowTag(pool.driver, window, pool),
+      window,
+    }));
 }
