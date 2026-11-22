@@ -58,6 +58,10 @@ const VALIDATION_TIMEOUT = "90 seconds";
 const MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024;
 const MAX_EXECUTABLE_BYTES = 512 * 1024 * 1024;
 const UPDATE_CHECK_INTERVAL = 60 * 60 * 1000;
+// Before 1.5.14, agy closes its update stream when a prompt ends, so a background command's wake
+// can never ask T3 for permission and the thread hangs. In code because the fork loads upstream's
+// manifest at runtime.
+const MIN_PERSISTENT_STREAM_VERSION = "1.5.14";
 const FREE_SPACE_MARGIN = 256 * 1024 * 1024;
 const RECORD_MAX_BYTES = 8 * 1024;
 const RELEASE_RECORD = ".install-complete.json";
@@ -236,6 +240,7 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
     return ModelManifest.providerCompatibility(yield* manifestService.current, DRIVER, version);
   });
   const isWithdrawn = Effect.fn("AntigravityInstallation.isWithdrawn")(function* (version: string) {
+    if (compareSemverVersions(version, MIN_PERSISTENT_STREAM_VERSION) < 0) return true;
     const status = (yield* compatibility(version))?.status;
     return status === "broken" || status === "unsupported";
   });
