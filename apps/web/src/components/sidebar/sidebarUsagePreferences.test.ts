@@ -10,6 +10,7 @@ import {
   saveSidebarUsagePreferences,
   selectDetailedSummaryWindows,
   selectHeadlineWindow,
+  selectSidebarLimitWindows,
   shortWindowTag,
 } from "./sidebarUsagePreferences";
 
@@ -29,9 +30,9 @@ describe("sidebarUsagePreferences", () => {
     expect(resolveUsageUrgencyTone(95)).toBe("critical");
   });
 
-  it("selects the tightest window for compact headlines and groups Antigravity families in detailed mode", () => {
+  it("simplifies Antigravity sidebar windows to Gemini 5h and weekly (plus weekly Neon if present)", () => {
     const now = Date.parse("2026-11-16T08:00:00Z");
-    const antigravityAccount: LimitAccount = {
+    const makeAccount = (extraWindows: LimitAccount["limits"]["windows"] = []): LimitAccount => ({
       key: "env:antigravity",
       driver: ProviderDriverKind.make("antigravity"),
       displayName: "Antigravity",
@@ -48,7 +49,7 @@ describe("sidebarUsagePreferences", () => {
             id: "gemini-5h",
             label: "Gemini · 5-hour",
             kind: "session",
-            usedPercent: 0,
+            usedPercent: 15,
             windowDurationMins: 300,
           },
           {
@@ -62,37 +63,71 @@ describe("sidebarUsagePreferences", () => {
             id: "3p-5h",
             label: "Claude & GPT (shared) · 5-hour",
             kind: "session",
-            usedPercent: 20,
+            usedPercent: 90,
             windowDurationMins: 300,
           },
           {
             id: "3p-weekly",
             label: "Claude & GPT (shared) · Weekly",
             kind: "weekly",
-            usedPercent: 10,
+            usedPercent: 80,
             windowDurationMins: 10080,
           },
           {
             id: "gemini-argon-wtu-weekly",
             label: "Gemini 4 Argon · Weekly",
             kind: "weekly",
-            usedPercent: 12,
+            usedPercent: 60,
             windowDurationMins: 10080,
           },
+          ...extraWindows,
         ],
       },
-    };
-    const [pool] = collectLimitPools([antigravityAccount], now);
+    });
+
+    const [pool] = collectLimitPools([makeAccount()], now);
     expect(pool).toBeDefined();
-    const headline = selectHeadlineWindow(pool!.windows);
-    expect(headline?.id).toBe("3p-5h");
-    expect(shortWindowTag(ProviderDriverKind.make("antigravity"), headline!, pool!)).toBe("3P 5h");
+    const sidebarWindows = selectSidebarLimitWindows(pool!);
+    expect(sidebarWindows.map((window) => window.id)).toEqual(["gemini-5h", "gemini-weekly"]);
+
+    const headline = selectHeadlineWindow(sidebarWindows);
+    expect(headline?.id).toBe("gemini-5h");
+    expect(shortWindowTag(ProviderDriverKind.make("antigravity"), headline!, pool!)).toBe("5h");
 
     const detailed = selectDetailedSummaryWindows(pool!);
     expect(detailed.map((item) => ({ tag: item.tag, used: item.window.usedPercent }))).toEqual([
-      { tag: "Gem", used: 5 },
-      { tag: "Argon", used: 12 },
-      { tag: "Claude/GPT", used: 20 },
+      { tag: "5h", used: 15 },
+      { tag: "wk", used: 5 },
+    ]);
+
+    const [poolWithNeon] = collectLimitPools(
+      [
+        makeAccount([
+          {
+            id: "gemini-neon-wtu-weekly",
+            label: "Gemini 4 Neon · Weekly",
+            kind: "weekly",
+            usedPercent: 25,
+            windowDurationMins: 10080,
+          },
+        ]),
+      ],
+      now,
+    );
+    expect(selectSidebarLimitWindows(poolWithNeon!).map((window) => window.id)).toEqual([
+      "gemini-5h",
+      "gemini-weekly",
+      "gemini-neon-wtu-weekly",
+    ]);
+    expect(
+      selectDetailedSummaryWindows(poolWithNeon!).map((item) => ({
+        tag: item.tag,
+        used: item.window.usedPercent,
+      })),
+    ).toEqual([
+      { tag: "5h", used: 15 },
+      { tag: "wk", used: 5 },
+      { tag: "Neon", used: 25 },
     ]);
   });
 
