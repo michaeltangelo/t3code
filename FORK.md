@@ -61,6 +61,8 @@ The commits on `mine` beyond `refs/fork/base`, and why each exists:
 - Claude usage limits: read Session/Weekly windows from `unifiedWindows` on newer Claude CLIs (michaeltangelo/t3code#1).
 - Sidebar usage bar: always-on agent usage bar in the sidebar footer (refreshes every 5 min, compact/detailed popover; Antigravity shows Gemini 5-hour/weekly plus weekly Neon if reported).
 
+- Antigravity runtime floor: refuse managed agy below 1.5.14. Older agy closes its update stream when a prompt ends, so a background command's wake hangs the thread on a confirmation T3 never sees. Drop once upstream's manifest rates those versions broken.
+
 ## Dropped patches
 
 - Antigravity usage fallback to `agy -p /usage` (was part of the sidebar usage bar): dropped at
